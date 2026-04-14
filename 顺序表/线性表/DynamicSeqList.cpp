@@ -31,8 +31,8 @@ class DynameicSeqList{
         return true;
     }
     bool ListInsert(int i,int e){
-        if(i<1||i>length) return false;
-        if(length>=MaxSize) return false; //这里不规范
+        if(i<1||i>length+1) return false;
+        if(length>=MaxSize) return false; //这里不规范.
         for(int j=length;j>i-1;j--){
             data[j]=data[j-1];
         }
@@ -42,10 +42,39 @@ class DynameicSeqList{
     }
     bool ListDelete(int i,int& e){
         if(i<1||i>length) return false;
-
-    }  
+        e=data[i-1];
+        for(int j=i;j<length;j++){
+            data[j-1]=data[j];
+        }
+        length--;
+        return true;
+    }
+    int LocateElem(int e){
+        for(int i=0;i<length;i++){
+            if (data[i]==e) return i+1;
+        }
+        return 0;
+    }
+    bool GetElem(int i,int &e){
+        if(i<1||i>length) return false;
+        e=data[i-1];
+        return true;
+    }
+    void PrintList(){
+        for(int i=0;i<length;i++){
+            cout<<data[i]<<" ";
+        }
+        cout<<"\n";
+    }
 };
 
 int main(){
+    DynameicSeqList list;
+    list.InitList();
+    list.IncreaseSize(100);
+    for(int i=0;i<10;i++){
+    list.ListInsert(i + 1, i); // 依次在第 1, 2, 3... 个位置插入
+}
+    list.PrintList();
     return 0;
 }
