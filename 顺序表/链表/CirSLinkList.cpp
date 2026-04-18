@@ -46,15 +46,27 @@ int Length(LinkList L){
 bool InsertList(LinkList &L,int i,int e){
     //和不循环链表相比，需要加入 L==nullptr 
     if(i<1||L==nullptr) return false;
-    LinkList p=L;
-    int j=0;
+    //i->插入的位序，j=i-1;
+    /*
+    分类讨论：
+    1. i<1 -> 不符合位序的定义; 没有实际意义。
+    2. 1<= i <=length -> 直接创建搭桥连接三步走。
+    3. i=length+1 -> 实际上也可以，假设原链表长度为3，i=4，相当于在第四位插入。从开始输入数据开始也可以理解，InsertList(L,1,2),刚开始时，length=0；
+    4. i>length+1 -> 超出范围。
+    */
+    LinkList p=L; int j=0;  //就像 p[0]
     //这就是为啥要加入 L==nullptr ,为了防止 p->next=nullptr（也就是空链表，同时也可以防止头指针循环）,直接空指针报错。
+    /*
+    对于退出条件，分类讨论：
+    1. p->next==L AND j <i-1 -> p为尾节点，并且i>length+1。      -> 不符合符合条件，需要排除。
+    2. p->next!=L AND j==i-1 -> p不为尾节点，并且 1<=i<=length。 -> 符合条件。
+    3. p->next==L AND j==i-1 -> p为尾节点，并且i=length+1        -> 符合条件
+    */
     while(p->next !=L&& j<i-1){
         j++;
         p=p->next;
     }
-    //为啥 
-    if(p->next==L||j!=i-1) return false;
+    if(j!=i-1) return false;   //这里有一处错误，原条件: j!=i-1&&p->next==L,实际上p->next==L是可以的，相当于p是尾节点，可以进行尾插。
     LinkList temp = new LNode;
     temp->data=e;
     temp->next=p->next;
