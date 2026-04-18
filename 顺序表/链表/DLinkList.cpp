@@ -32,6 +32,7 @@ bool InsertDLink(DLinkList &L,int e){
     L->next->prior = p;
     p->data=e;
     L->next=p;
+    return true;
 }
 bool isEmpty(DLinkList L){
     return L->next == nullptr;

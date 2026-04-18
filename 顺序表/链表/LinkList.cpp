@@ -81,15 +81,15 @@ LinkList GetElem(LinkList L,int i){
     //if(L==nullptr) return nullptr; 一样的，如果序列大于链表长度—->nullptr,正好走到尾 ->nullptr
     return L;
 }
-
+//注意计算链表的长度，一般不把头节点算进去
 int Length(LinkList L){
-    int i=0;
+    int len=0;
     L=L->next;
     while(L!=nullptr){
+        len++;
         L=L->next;
-        i++;
     }
-    return i;
+    return len;
 }
 
 bool IsEmpty(LinkList L){
