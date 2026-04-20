@@ -57,38 +57,29 @@ class CirsLinkList{
         }
 
         int getLength(){
-            /*
-            if(this->L==nullptr) return 0;
-            int l=1;
-            LinkList p=this->L->next;
-            while (p!=this->L) {
-                l++;p=p->next;
-            }
-            return l;
-            */
             return this->length;
         }
         
-        bool GaiBiaoList(int i,int e){
+        bool GaiBiaoList(int i,int e)const{
             LinkList p;
             if(!_find(p, i)||p->next==this->L) return false;
             p->next->data=e;
             return true;
         }
         
-        int getElem(int i){
+        int getElem(int i)const{
             LinkList p;
             if(!_find(p, i)||p->next==this->L) return 0;
             return p->next->data;
         }
         int LocateElem(int e){
             if(this->L==nullptr) return 0;
-            int i=0;
+            int i=1;
             LinkList p=this->L->next;
             while (p!=this->L) {
-                i++;
                 if(p->data==e) return i;
                 p=p->next;
+                i++;
             }
             return 0;
         }
